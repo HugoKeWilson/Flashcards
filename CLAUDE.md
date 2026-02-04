@@ -2,7 +2,7 @@
 
 ## Overview
 
-A browser-based flashcard study app. Users create decks (categories), add question/answer cards to each deck, and study them one at a time with a reveal-answer flow. All data persists in the browser via localStorage.
+A browser-based flashcard study app. Users create decks (categories), add question/answer cards to each deck, edit existing cards, and study them one at a time with a reveal-answer flow. Supports keyboard shortcuts and mobile swipe navigation. All data persists in the browser via localStorage.
 
 ## Tech Stack
 
@@ -22,22 +22,24 @@ index.html          # The entire application (markup, styles, logic)
 
 | Section     | Lines     | Purpose                              |
 |-------------|-----------|--------------------------------------|
-| `<style>`   | 7-397     | All CSS (dark theme, deck grid, cards, forms, controls) |
-| `<body>`    | 399-420   | Static HTML skeleton (deck list area, study view, add-card form) |
-| `<script>`  | 422-687   | All application logic                |
+| `<style>`   | 7-457     | All CSS (dark theme, deck grid, cards, forms, edit form, controls) |
+| `<body>`    | 459-480   | Static HTML skeleton (deck list area, study view, add-card form) |
+| `<script>`  | 482-841   | All application logic                |
 
 ### Key JS sections within `<script>`
 
 | Section        | Lines     | Purpose                                  |
 |----------------|-----------|------------------------------------------|
-| State & keys   | 423-429   | localStorage keys, global state vars     |
-| Persistence    | 431-470   | load/save for decks and cards, migration |
-| Deck ops       | 472-487   | createDeck, deleteDeck                   |
-| Card ops       | 489-509   | addCard, deleteCard, getDeckCards        |
-| Navigation     | 511-530   | selectDeck, goBack (view switching)      |
-| Rendering      | 532-665   | renderDeckList, renderStudy, helpers     |
-| Event binding  | 667-681   | Form toggle and submit handlers          |
-| Init           | 683-686   | Bootstrap sequence                       |
+| State & keys   | 483-489   | localStorage keys, global state vars     |
+| Persistence    | 491-530   | load/save for decks and cards, migration |
+| Deck ops       | 532-547   | createDeck, deleteDeck                   |
+| Card ops       | 549-613   | addCard, deleteCard, editCard, saveCardEdit, getDeckCards |
+| Navigation     | 615-634   | selectDeck, goBack (view switching)      |
+| Rendering      | 636-772   | renderDeckList, renderStudy, helpers     |
+| Event binding  | 774-788   | Form toggle and submit handlers          |
+| Keyboard nav   | 790-812   | Arrow keys, space, escape shortcuts      |
+| Mobile swipe   | 814-835   | Touch swipe for prev/next card           |
+| Init           | 837-840   | Bootstrap sequence                       |
 
 ## Data Model
 
@@ -65,9 +67,11 @@ open index.html
 No automated tests. Manual verification:
 
 1. Open `index.html` in a browser
-2. Create a deck, add cards, navigate prev/next, reveal answers, delete cards/decks
-3. Refresh the page -- all data should persist
-4. Check browser console for errors
+2. Create a deck, add cards, navigate prev/next, reveal answers, edit cards, delete cards/decks
+3. Test keyboard shortcuts: arrow keys (prev/next), space (reveal answer), escape (back to decks)
+4. Test mobile swipe: swipe left/right to navigate cards
+5. Refresh the page -- all data should persist
+6. Check browser console for errors
 
 ## Additional Documentation
 
