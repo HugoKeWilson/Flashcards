@@ -310,7 +310,13 @@
       text-align: center;
     }
 
-    .delete-btn {
+    .card-actions {
+      display: flex;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .delete-btn, .edit-btn {
       background: none;
       border: 1px solid #444;
       color: #aaa;
@@ -321,7 +327,61 @@
       transition: background 0.2s;
     }
 
-    .delete-btn:hover {
+    .delete-btn:hover, .edit-btn:hover {
+      background: #2a2a2a;
+    }
+
+    .edit-form textarea {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      color: #e0e0e0;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 60px;
+      width: 100%;
+    }
+
+    .edit-form textarea:focus {
+      outline: none;
+      border-color: #666;
+    }
+
+    .edit-form-buttons {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .edit-form-buttons button {
+      flex: 1;
+      padding: 0.5rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .edit-save-btn {
+      background: #fff;
+      border: none;
+      color: #141414;
+    }
+
+    .edit-save-btn:hover {
+      opacity: 0.85;
+    }
+
+    .edit-cancel-btn {
+      background: none;
+      border: 1px solid #444;
+      color: #aaa;
+    }
+
+    .edit-cancel-btn:hover {
       background: #2a2a2a;
     }
 
@@ -504,6 +564,50 @@
       renderStudy();
     }
 
+    function editCard(id) {
+      const card = cards.find(c => c.id === id);
+      if (!card) return;
+      const area = document.getElementById('studyArea');
+      const deckCards = getDeckCards();
+
+      area.innerHTML = `
+        <div class="card-container edit-form">
+          <div class="card-section">
+            <div class="card-label">Question</div>
+            <textarea id="editFront" rows="2">${escapeHtml(card.front)}</textarea>
+          </div>
+          <div class="card-section">
+            <div class="card-label">Answer</div>
+            <textarea id="editBack" rows="2">${escapeHtml(card.back)}</textarea>
+          </div>
+          <div class="edit-form-buttons">
+            <button class="edit-cancel-btn" onclick="renderStudy()">Cancel</button>
+            <button class="edit-save-btn" onclick="saveCardEdit('${id}')">Save</button>
+          </div>
+        </div>
+        <div class="controls">
+          <button disabled>&#8592; Prev</button>
+          <span class="counter">${currentIndex + 1} / ${deckCards.length}</span>
+          <button disabled>Next &#8594;</button>
+        </div>
+      `;
+      const frontEl = document.getElementById('editFront');
+      frontEl.focus();
+      frontEl.selectionStart = frontEl.selectionEnd = frontEl.value.length;
+    }
+
+    function saveCardEdit(id) {
+      const front = document.getElementById('editFront').value.trim();
+      const back = document.getElementById('editBack').value.trim();
+      if (!front || !back) return;
+      const card = cards.find(c => c.id === id);
+      if (!card) return;
+      card.front = front;
+      card.back = back;
+      saveCards();
+      renderStudy();
+    }
+
     function getDeckCards() {
       return cards.filter(c => c.deckId === currentDeckId);
     }
@@ -634,7 +738,10 @@
           <span class="counter">${currentIndex + 1} / ${deckCards.length}</span>
           <button onclick="nextCard()" ${currentIndex === deckCards.length - 1 ? 'disabled' : ''}>Next &#8594;</button>
         </div>
-        <button class="delete-btn" onclick="deleteCard('${card.id}')">Delete this card</button>
+        <div class="card-actions">
+          <button class="edit-btn" onclick="editCard('${card.id}')">Edit</button>
+          <button class="delete-btn" onclick="deleteCard('${card.id}')">Delete</button>
+        </div>
       `;
     }
 
@@ -679,6 +786,53 @@
       document.getElementById('frontInput').value = '';
       document.getElementById('backInput').value = '';
     });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (!currentDeckId) return;
+      const tag = e.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+      switch (e.key) {
+        case 'ArrowLeft':
+          prevCard();
+          break;
+        case 'ArrowRight':
+          nextCard();
+          break;
+        case ' ':
+          e.preventDefault();
+          const btn = document.getElementById('showAnswerBtn');
+          if (btn && btn.style.display !== 'none') showAnswer();
+          break;
+        case 'Escape':
+          goBack();
+          break;
+      }
+    });
+
+    // Mobile swipe
+    let touchStartX = null;
+    let touchStartY = null;
+
+    document.getElementById('studyView').addEventListener('touchstart', (e) => {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    document.getElementById('studyView').addEventListener('touchend', (e) => {
+      if (touchStartX === null) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      touchStartX = null;
+      touchStartY = null;
+
+      // Only trigger if horizontal swipe is dominant and long enough
+      if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return;
+
+      if (dx < 0) nextCard();
+      else prevCard();
+    }, { passive: true });
 
     // Init
     loadDecks();
