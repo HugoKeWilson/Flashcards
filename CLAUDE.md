@@ -22,37 +22,40 @@ index.html          # The entire application (markup, styles, logic)
 
 | Section     | Lines     | Purpose                              |
 |-------------|-----------|--------------------------------------|
-| `<style>`   | 7-573     | All CSS (dark theme, deck grid, cards, forms, edit form, inline rename/delete, controls) |
-| `<body>`    | 575-596   | Static HTML skeleton (deck list area, study view, add-card form) |
-| `<script>`  | 598-1003  | All application logic                |
+| `<style>`   | 7-592     | All CSS (dark theme, deck grid, cards, forms, edit form, inline rename/delete, controls) |
+| `<body>`    | 594-615   | Static HTML skeleton (deck list area, study view, add-card form) |
+| `<script>`  | 617-1022  | All application logic                |
 
 ### Key JS sections within `<script>`
 
 | Section        | Lines     | Purpose                                  |
 |----------------|-----------|------------------------------------------|
-| State & keys   | 599-605   | localStorage keys, global state vars     |
-| Persistence    | 607-646   | load/save for decks and cards, migration |
-| Deck ops       | 648-696   | createDeck, deleteDeck, renameDeck, saveRename |
-| Card ops       | 698-762   | addCard, deleteCard, editCard, saveCardEdit, getDeckCards |
-| Navigation     | 764-783   | selectDeck, goBack (view switching)      |
-| Rendering      | 785-934   | renderDeckList, renderStudy, confirmDeleteDeck, helpers |
-| Event binding  | 936-950   | Form toggle and submit handlers          |
-| Keyboard nav   | 952-974   | Arrow keys, space, escape shortcuts      |
-| Mobile swipe   | 976-997   | Touch swipe for prev/next card           |
-| Init           | 999-1002  | Bootstrap sequence                       |
+| State & keys   | 618-624   | localStorage keys, global state vars     |
+| Persistence    | 626-665   | load/save for decks and cards, migration |
+| Deck ops       | 667-715   | createDeck, deleteDeck, renameDeck, saveRename |
+| Card ops       | 717-781   | addCard, deleteCard, editCard, saveCardEdit, getDeckCards |
+| Navigation     | 783-802   | selectDeck, goBack (view switching)      |
+| Rendering      | 804-953   | renderDeckList, renderStudy, confirmDeleteDeck, helpers |
+| Event binding  | 955-969   | Form toggle and submit handlers          |
+| Keyboard nav   | 971-993   | Arrow keys, space, escape shortcuts      |
+| Mobile swipe   | 995-1016  | Touch swipe for prev/next card           |
+| Init           | 1018-1021 | Bootstrap sequence                       |
 
-## Color Palette (Notion/Notably dark aesthetic)
+## Color Palette
 
 | Role           | Value     |
 |----------------|-----------|
-| Background     | `#1e1e1e` |
-| Surface        | `#2a2a2a` |
+| Background     | `#161616` |
+| Surface        | `#222222` |
+| Recessed input | `#1a1a1a` |
 | Text           | `#e8e8e8` |
 | Subtle text    | `#a0a0a0` |
-| Borders        | `#3a3a3a` |
-| Hover          | `#333333` |
+| Borders        | `#333`    |
+| Hover          | `#2a2a2a` |
 | Focus border   | `#555`    |
-| Accent buttons | `#ffffff` with `box-shadow: 0 1px 4px rgba(255,255,255,0.1)` |
+| Accent buttons | `#ffffff` with `box-shadow: 0 2px 8px rgba(0,0,0,0.3)` |
+
+Cards and panels use `box-shadow` for depth (e.g. `0 4px 16px rgba(0,0,0,0.4)` on the main card). Max-width `900px` container prevents stretching on large screens.
 
 ## Data Model
 
