@@ -69,10 +69,15 @@
       color: #888;
     }
 
-    .deck-delete {
+    .deck-actions {
       position: absolute;
       top: 0.5rem;
       right: 0.5rem;
+      display: flex;
+      gap: 0.15rem;
+    }
+
+    .deck-delete, .deck-rename {
       background: none;
       border: none;
       color: #666;
@@ -87,6 +92,11 @@
     .deck-delete:hover {
       color: #e55;
       background: rgba(255,50,50,0.1);
+    }
+
+    .deck-rename:hover {
+      color: #fff;
+      background: rgba(255,255,255,0.1);
     }
 
     .deck-empty-state {
@@ -546,6 +556,18 @@
       renderDeckList();
     }
 
+    function renameDeck(id) {
+      const deck = decks.find(d => d.id === id);
+      if (!deck) return;
+      const newName = prompt('Rename deck:', deck.name);
+      if (newName === null) return;
+      const trimmed = newName.trim();
+      if (!trimmed) return;
+      deck.name = trimmed;
+      saveDecks();
+      renderDeckList();
+    }
+
     // --- Card operations ---
 
     function addCard(front, back) {
@@ -648,7 +670,10 @@
           const count = cards.filter(c => c.deckId === deck.id).length;
           html += `
             <div class="deck-card" onclick="selectDeck('${deck.id}')">
-              <button class="deck-delete" onclick="event.stopPropagation(); confirmDeleteDeck('${deck.id}')" title="Delete deck">&times;</button>
+              <div class="deck-actions">
+                <button class="deck-rename" onclick="event.stopPropagation(); renameDeck('${deck.id}')" title="Rename deck">&#9998;</button>
+                <button class="deck-delete" onclick="event.stopPropagation(); confirmDeleteDeck('${deck.id}')" title="Delete deck">&times;</button>
+              </div>
               <div class="deck-name">${escapeHtml(deck.name)}</div>
               <div class="deck-count">${count} card${count !== 1 ? 's' : ''}</div>
             </div>
