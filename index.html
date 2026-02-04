@@ -336,6 +336,53 @@
       width: 100%;
     }
 
+    .rating-buttons {
+      display: flex;
+      gap: 0.5rem;
+      width: 100%;
+      margin-top: 0.75rem;
+    }
+
+    .rating-buttons button {
+      flex: 1;
+      padding: 0.6rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-hard {
+      background: rgba(194,122,58,0.15);
+      border: 1px solid #c27a3a;
+      color: #e0a060;
+    }
+
+    .btn-hard:hover {
+      background: rgba(194,122,58,0.25);
+    }
+
+    .btn-okay {
+      background: rgba(160,160,160,0.1);
+      border: 1px solid #555;
+      color: #b0b0b0;
+    }
+
+    .btn-okay:hover {
+      background: rgba(160,160,160,0.2);
+    }
+
+    .btn-easy {
+      background: rgba(90,154,90,0.15);
+      border: 1px solid #5a9a5a;
+      color: #7bc47b;
+    }
+
+    .btn-easy:hover {
+      background: rgba(90,154,90,0.25);
+    }
+
     .empty-state {
       color: #a0a0a0;
       font-size: 1.2rem;
@@ -732,6 +779,50 @@
       renderStudy();
     }
 
+    function rateCard(id, rating) {
+      const deckCards = getDeckCards();
+
+      if (rating === 'okay') {
+        if (currentIndex < deckCards.length - 1) currentIndex++;
+        else currentIndex = 0;
+        renderStudy();
+        return;
+      }
+
+      // Remove the card from its current position
+      const globalIdx = cards.indexOf(deckCards[currentIndex]);
+      const [card] = cards.splice(globalIdx, 1);
+      const remaining = getDeckCards();
+
+      let insertPos;
+      if (rating === 'hard') {
+        // Re-insert ~2 positions ahead so it comes back soon
+        insertPos = Math.min(currentIndex + 2, remaining.length);
+      } else {
+        // 'easy' — send to end of deck
+        insertPos = remaining.length;
+      }
+
+      if (remaining.length === 0 || insertPos >= remaining.length) {
+        // Append after the last deck card
+        if (remaining.length === 0) {
+          cards.push(card);
+        } else {
+          const last = remaining[remaining.length - 1];
+          cards.splice(cards.indexOf(last) + 1, 0, card);
+        }
+      } else {
+        const target = remaining[insertPos];
+        cards.splice(cards.indexOf(target), 0, card);
+      }
+
+      const newDeckCards = getDeckCards();
+      if (currentIndex >= newDeckCards.length) currentIndex = 0;
+
+      saveCards();
+      renderStudy();
+    }
+
     function editCard(id) {
       const card = cards.find(c => c.id === id);
       if (!card) return;
@@ -773,6 +864,19 @@
       card.front = front;
       card.back = back;
       saveCards();
+      renderStudy();
+    }
+
+    function shuffleDeck() {
+      const deckCards = getDeckCards();
+      for (let i = deckCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const idxA = cards.indexOf(deckCards[i]);
+        const idxB = cards.indexOf(deckCards[j]);
+        [cards[idxA], cards[idxB]] = [cards[idxB], cards[idxA]];
+      }
+      saveCards();
+      currentIndex = 0;
       renderStudy();
     }
 
@@ -912,6 +1016,11 @@
               <div class="card-label">Answer</div>
               <div class="card-text">${escapeHtml(card.back)}</div>
             </div>
+            <div class="rating-buttons">
+              <button class="btn-easy" onclick="rateCard('${card.id}', 'easy')">Easy</button>
+              <button class="btn-okay" onclick="rateCard('${card.id}', 'okay')">Okay</button>
+              <button class="btn-hard" onclick="rateCard('${card.id}', 'hard')">Hard</button>
+            </div>
           </div>
         </div>
         <div class="controls">
@@ -920,6 +1029,7 @@
           <button onclick="nextCard()" ${currentIndex === deckCards.length - 1 ? 'disabled' : ''}>Next &#8594;</button>
         </div>
         <div class="card-actions">
+          <button class="edit-btn" onclick="shuffleDeck()" ${deckCards.length < 2 ? 'disabled' : ''}>Shuffle</button>
           <button class="edit-btn" onclick="editCard('${card.id}')">Edit</button>
           <button class="delete-btn" onclick="deleteCard('${card.id}')">Delete</button>
         </div>
