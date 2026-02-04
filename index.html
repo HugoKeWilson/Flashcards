@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flashcards</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #141414;
+      color: #e0e0e0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 2rem;
+      color: #fff;
+    }
+
+    /* Deck List View */
+    .deck-list-area {
+      width: 100%;
+      max-width: 600px;
+    }
+
+    .deck-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .deck-card {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 1.25rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+      position: relative;
+    }
+
+    .deck-card:hover {
+      background: #252525;
+      border-color: #555;
+    }
+
+    .deck-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      word-break: break-word;
+    }
+
+    .deck-count {
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    .deck-delete {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.5rem;
+      background: none;
+      border: none;
+      color: #666;
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.25rem 0.4rem;
+      border-radius: 4px;
+      line-height: 1;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .deck-delete:hover {
+      color: #e55;
+      background: rgba(255,50,50,0.1);
+    }
+
+    .deck-empty-state {
+      color: #888;
+      font-size: 1.1rem;
+      margin: 3rem 0;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .create-deck-section {
+      margin-top: 1rem;
+    }
+
+    .create-deck-toggle {
+      background: none;
+      border: 1px solid #333;
+      color: #e0e0e0;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .create-deck-toggle:hover {
+      background: #1e1e1e;
+    }
+
+    .create-deck-form {
+      display: none;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .create-deck-form.open {
+      display: flex;
+    }
+
+    .create-deck-form input {
+      flex: 1;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      color: #e0e0e0;
+      padding: 0.65rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .create-deck-form input::placeholder {
+      color: #555;
+    }
+
+    .create-deck-form input:focus {
+      outline: none;
+      border-color: #666;
+    }
+
+    .create-deck-form button {
+      background: #fff;
+      border: none;
+      color: #141414;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .create-deck-form button:hover {
+      opacity: 0.85;
+    }
+
+    /* Study View */
+    .study-view {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .study-view.active {
+      display: flex;
+    }
+
+    .back-link {
+      align-self: flex-start;
+      background: none;
+      border: none;
+      color: #888;
+      cursor: pointer;
+      font-size: 0.9rem;
+      padding: 0.25rem 0;
+      margin-bottom: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .back-link:hover {
+      color: #fff;
+    }
+
+    .deck-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #ccc;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .study-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .empty-state {
+      color: #888;
+      font-size: 1.1rem;
+      margin: 4rem 0;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .card-container {
+      width: 100%;
+      margin-bottom: 1rem;
+      border-radius: 12px;
+      background: #1e1e1e;
+      border: 1px solid #333;
+      padding: 1.5rem;
+    }
+
+    .card-section {
+      margin-bottom: 1rem;
+    }
+
+    .card-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .card-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #999;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .card-text {
+      font-size: 1.25rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .card-divider {
+      border: none;
+      border-top: 1px solid #333;
+      margin: 1rem 0;
+    }
+
+    .answer-hidden {
+      display: none;
+    }
+
+    .show-answer-btn {
+      background: #2a2a2a;
+      border: 1px solid #444;
+      color: #e0e0e0;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      width: 100%;
+      margin-top: 0.5rem;
+      transition: background 0.2s;
+    }
+
+    .show-answer-btn:hover {
+      background: #383838;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .controls button {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      color: #e0e0e0;
+      padding: 0.5rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+
+    .controls button:hover {
+      background: #2a2a2a;
+    }
+
+    .controls button:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .counter {
+      font-size: 0.9rem;
+      color: #888;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .delete-btn {
+      background: none;
+      border: 1px solid #444;
+      color: #aaa;
+      padding: 0.4rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.2s;
+    }
+
+    .delete-btn:hover {
+      background: #2a2a2a;
+    }
+
+    /* Add Card Form */
+    .add-section {
+      width: 100%;
+      margin-top: 2.5rem;
+    }
+
+    .add-toggle {
+      background: none;
+      border: 1px solid #333;
+      color: #e0e0e0;
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .add-toggle:hover {
+      background: #1e1e1e;
+    }
+
+    .add-form {
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .add-form.open {
+      display: flex;
+    }
+
+    .add-form textarea {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      color: #e0e0e0;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      resize: vertical;
+      min-height: 60px;
+    }
+
+    .add-form textarea::placeholder {
+      color: #555;
+    }
+
+    .add-form textarea:focus {
+      outline: none;
+      border-color: #666;
+    }
+
+    .add-form button {
+      background: #fff;
+      border: none;
+      color: #141414;
+      padding: 0.7rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    .add-form button:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Flashcards</h1>
+
+  <!-- Deck List View -->
+  <div class="deck-list-area" id="deckListArea"></div>
+
+  <!-- Study View (shown when a deck is selected) -->
+  <div class="study-view" id="studyView">
+    <button class="back-link" onclick="goBack()">&#8592; All Decks</button>
+    <div class="deck-title" id="deckTitle"></div>
+    <div class="study-area" id="studyArea"></div>
+
+    <div class="add-section">
+      <button class="add-toggle" id="addToggle">+ Add New Card</button>
+      <form class="add-form" id="addForm">
+        <textarea id="frontInput" placeholder="Front (question)" rows="2"></textarea>
+        <textarea id="backInput" placeholder="Back (answer)" rows="2"></textarea>
+        <button type="submit">Add Card</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const CARDS_KEY = 'flashcards';
+    const DECKS_KEY = 'flashcards_decks';
+
+    let cards = [];
+    let decks = [];
+    let currentDeckId = null;
+    let currentIndex = 0;
+
+    // --- Persistence ---
+
+    function loadDecks() {
+      try {
+        const data = localStorage.getItem(DECKS_KEY);
+        decks = data ? JSON.parse(data) : [];
+      } catch {
+        decks = [];
+      }
+    }
+
+    function saveDecks() {
+      localStorage.setItem(DECKS_KEY, JSON.stringify(decks));
+    }
+
+    function loadCards() {
+      try {
+        const data = localStorage.getItem(CARDS_KEY);
+        cards = data ? JSON.parse(data) : [];
+      } catch {
+        cards = [];
+      }
+
+      // Migration: assign orphan cards to a "General" deck
+      const orphans = cards.filter(c => !c.deckId);
+      if (orphans.length > 0) {
+        let generalDeck = decks.find(d => d.name === 'General');
+        if (!generalDeck) {
+          generalDeck = { id: crypto.randomUUID(), name: 'General' };
+          decks.push(generalDeck);
+          saveDecks();
+        }
+        orphans.forEach(c => c.deckId = generalDeck.id);
+        saveCards();
+      }
+    }
+
+    function saveCards() {
+      localStorage.setItem(CARDS_KEY, JSON.stringify(cards));
+    }
+
+    // --- Deck operations ---
+
+    function createDeck(name) {
+      const deck = { id: crypto.randomUUID(), name };
+      decks.push(deck);
+      saveDecks();
+      renderDeckList();
+    }
+
+    function deleteDeck(id) {
+      decks = decks.filter(d => d.id !== id);
+      cards = cards.filter(c => c.deckId !== id);
+      saveDecks();
+      saveCards();
+      renderDeckList();
+    }
+
+    // --- Card operations ---
+
+    function addCard(front, back) {
+      cards.push({ id: crypto.randomUUID(), front, back, deckId: currentDeckId });
+      saveCards();
+      const deckCards = getDeckCards();
+      currentIndex = deckCards.length - 1;
+      renderStudy();
+    }
+
+    function deleteCard(id) {
+      cards = cards.filter(c => c.id !== id);
+      saveCards();
+      const deckCards = getDeckCards();
+      if (currentIndex >= deckCards.length) currentIndex = Math.max(0, deckCards.length - 1);
+      renderStudy();
+    }
+
+    function getDeckCards() {
+      return cards.filter(c => c.deckId === currentDeckId);
+    }
+
+    // --- Navigation ---
+
+    function selectDeck(id) {
+      currentDeckId = id;
+      currentIndex = 0;
+      document.getElementById('deckListArea').style.display = 'none';
+      document.getElementById('studyView').classList.add('active');
+      const deck = decks.find(d => d.id === id);
+      document.getElementById('deckTitle').textContent = deck ? deck.name : '';
+      renderStudy();
+    }
+
+    function goBack() {
+      currentDeckId = null;
+      document.getElementById('studyView').classList.remove('active');
+      document.getElementById('deckListArea').style.display = '';
+      // Reset add form state
+      document.getElementById('addForm').classList.remove('open');
+      renderDeckList();
+    }
+
+    // --- Rendering ---
+
+    function renderDeckList() {
+      const area = document.getElementById('deckListArea');
+
+      if (decks.length === 0) {
+        area.innerHTML = `
+          <div class="deck-empty-state">No decks yet.<br>Create your first deck below.</div>
+        `;
+      } else {
+        let html = '<div class="deck-grid">';
+        for (const deck of decks) {
+          const count = cards.filter(c => c.deckId === deck.id).length;
+          html += `
+            <div class="deck-card" onclick="selectDeck('${deck.id}')">
+              <button class="deck-delete" onclick="event.stopPropagation(); confirmDeleteDeck('${deck.id}')" title="Delete deck">&times;</button>
+              <div class="deck-name">${escapeHtml(deck.name)}</div>
+              <div class="deck-count">${count} card${count !== 1 ? 's' : ''}</div>
+            </div>
+          `;
+        }
+        html += '</div>';
+        area.innerHTML = html;
+      }
+
+      // Always show create deck section
+      const existing = document.getElementById('createDeckSection');
+      if (existing) existing.remove();
+
+      const section = document.createElement('div');
+      section.className = 'create-deck-section';
+      section.id = 'createDeckSection';
+      section.innerHTML = `
+        <button class="create-deck-toggle" id="createDeckToggle">+ Create New Deck</button>
+        <div class="create-deck-form" id="createDeckForm">
+          <input type="text" id="deckNameInput" placeholder="Deck name" maxlength="100">
+          <button type="button" id="createDeckBtn">Create</button>
+        </div>
+      `;
+      area.appendChild(section);
+
+      document.getElementById('createDeckToggle').addEventListener('click', () => {
+        document.getElementById('createDeckForm').classList.toggle('open');
+        const input = document.getElementById('deckNameInput');
+        if (document.getElementById('createDeckForm').classList.contains('open')) {
+          input.focus();
+        }
+      });
+
+      document.getElementById('createDeckBtn').addEventListener('click', () => {
+        const name = document.getElementById('deckNameInput').value.trim();
+        if (!name) return;
+        createDeck(name);
+      });
+
+      document.getElementById('deckNameInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          document.getElementById('createDeckBtn').click();
+        }
+      });
+    }
+
+    function confirmDeleteDeck(id) {
+      const deck = decks.find(d => d.id === id);
+      const count = cards.filter(c => c.deckId === id).length;
+      const msg = count > 0
+        ? `Delete "${deck.name}" and its ${count} card${count !== 1 ? 's' : ''}?`
+        : `Delete "${deck.name}"?`;
+      if (confirm(msg)) {
+        deleteDeck(id);
+      }
+    }
+
+    function renderStudy() {
+      const area = document.getElementById('studyArea');
+      const deckCards = getDeckCards();
+
+      if (deckCards.length === 0) {
+        area.innerHTML = '<div class="empty-state">No cards in this deck.<br>Add your first card below.</div>';
+        return;
+      }
+
+      const card = deckCards[currentIndex];
+
+      area.innerHTML = `
+        <div class="card-container">
+          <div class="card-section">
+            <div class="card-label">Question</div>
+            <div class="card-text">${escapeHtml(card.front)}</div>
+          </div>
+          <button class="show-answer-btn" id="showAnswerBtn" onclick="showAnswer()">Show Answer</button>
+          <div id="answerSection" class="answer-hidden">
+            <hr class="card-divider">
+            <div class="card-section">
+              <div class="card-label">Answer</div>
+              <div class="card-text">${escapeHtml(card.back)}</div>
+            </div>
+          </div>
+        </div>
+        <div class="controls">
+          <button onclick="prevCard()" ${currentIndex === 0 ? 'disabled' : ''}>&#8592; Prev</button>
+          <span class="counter">${currentIndex + 1} / ${deckCards.length}</span>
+          <button onclick="nextCard()" ${currentIndex === deckCards.length - 1 ? 'disabled' : ''}>Next &#8594;</button>
+        </div>
+        <button class="delete-btn" onclick="deleteCard('${card.id}')">Delete this card</button>
+      `;
+    }
+
+    function showAnswer() {
+      document.getElementById('answerSection').classList.remove('answer-hidden');
+      document.getElementById('showAnswerBtn').style.display = 'none';
+    }
+
+    function prevCard() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderStudy();
+      }
+    }
+
+    function nextCard() {
+      const deckCards = getDeckCards();
+      if (currentIndex < deckCards.length - 1) {
+        currentIndex++;
+        renderStudy();
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Toggle add form
+    document.getElementById('addToggle').addEventListener('click', () => {
+      document.getElementById('addForm').classList.toggle('open');
+    });
+
+    // Submit new card
+    document.getElementById('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const front = document.getElementById('frontInput').value.trim();
+      const back = document.getElementById('backInput').value.trim();
+      if (!front || !back) return;
+      addCard(front, back);
+      document.getElementById('frontInput').value = '';
+      document.getElementById('backInput').value = '';
+    });
+
+    // Init
+    loadDecks();
+    loadCards();
+    renderDeckList();
+  </script>
+
+</body>
+</html>

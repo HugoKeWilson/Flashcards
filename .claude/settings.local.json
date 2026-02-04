@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start \"\" \"C:\\\\Users\\\\hugok\\\\Downloads\\\\Claude test\\\\index.html\")"
+    ]
+  }
+}
