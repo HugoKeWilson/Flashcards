@@ -41,6 +41,19 @@ index.html          # The entire application (markup, styles, logic)
 | Mobile swipe   | 976-997   | Touch swipe for prev/next card           |
 | Init           | 999-1002  | Bootstrap sequence                       |
 
+## Color Palette (Notion/Notably dark aesthetic)
+
+| Role           | Value     |
+|----------------|-----------|
+| Background     | `#1e1e1e` |
+| Surface        | `#2a2a2a` |
+| Text           | `#e8e8e8` |
+| Subtle text    | `#a0a0a0` |
+| Borders        | `#3a3a3a` |
+| Hover          | `#333333` |
+| Focus border   | `#555`    |
+| Accent buttons | `#ffffff` with `box-shadow: 0 1px 4px rgba(255,255,255,0.1)` |
+
 ## Data Model
 
 Two localStorage keys:
