@@ -818,6 +818,261 @@
       outline: none;
       border-color: #555;
     }
+
+    /* Tags */
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.5rem;
+    }
+
+    .tag {
+      background: rgba(100,140,200,0.2);
+      border: 1px solid rgba(100,140,200,0.4);
+      color: #8ab4f8;
+      padding: 0.2rem 0.5rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .tag:hover {
+      background: rgba(100,140,200,0.3);
+      border-color: rgba(100,140,200,0.6);
+    }
+
+    .card-tags {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #333;
+    }
+
+    /* Tag input with autocomplete */
+    .tag-input-wrapper {
+      position: relative;
+    }
+
+    .tag-input {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #e8e8e8;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .tag-input::placeholder {
+      color: #a0a0a0;
+    }
+
+    .tag-input:focus {
+      outline: none;
+      border-color: #555;
+    }
+
+    .tag-autocomplete {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: #222222;
+      border: 1px solid #333;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      max-height: 150px;
+      overflow-y: auto;
+      z-index: 100;
+      display: none;
+    }
+
+    .tag-autocomplete.open {
+      display: block;
+    }
+
+    .tag-autocomplete-item {
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.15s;
+    }
+
+    .tag-autocomplete-item:hover {
+      background: #2a2a2a;
+    }
+
+    /* Search bar */
+    .search-section {
+      margin-bottom: 1rem;
+    }
+
+    .search-input {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #e8e8e8;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    .search-input::placeholder {
+      color: #a0a0a0;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #555;
+    }
+
+    /* Search results */
+    .search-results {
+      margin-top: 1rem;
+    }
+
+    .search-result-card {
+      background: #222222;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 1rem;
+      margin-bottom: 0.75rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-result-card:hover {
+      background: #2a2a2a;
+    }
+
+    .search-result-deck {
+      font-size: 0.8rem;
+      color: #a0a0a0;
+      margin-bottom: 0.35rem;
+    }
+
+    .search-result-content {
+      font-size: 1rem;
+      color: #e8e8e8;
+    }
+
+    .search-highlight {
+      background: rgba(255,200,50,0.3);
+      color: #ffd666;
+      padding: 0 0.1rem;
+      border-radius: 2px;
+    }
+
+    /* Tag filter in study view */
+    .filter-section {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-label {
+      font-size: 0.85rem;
+      color: #a0a0a0;
+    }
+
+    .filter-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .filter-tag {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #a0a0a0;
+      padding: 0.25rem 0.6rem;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-tag:hover {
+      background: #2a2a2a;
+      color: #e8e8e8;
+    }
+
+    .filter-tag.active {
+      background: rgba(100,140,200,0.2);
+      border-color: rgba(100,140,200,0.4);
+      color: #8ab4f8;
+    }
+
+    .clear-filter {
+      background: none;
+      border: none;
+      color: #a0a0a0;
+      font-size: 0.8rem;
+      cursor: pointer;
+      padding: 0.25rem 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .clear-filter:hover {
+      color: #e8e8e8;
+    }
+
+    /* Tag view (all cards with a tag) */
+    .tag-view {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      max-width: 700px;
+    }
+
+    .tag-view.active {
+      display: flex;
+    }
+
+    .tag-view-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #e8e8e8;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tag-view-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .tag-view-card {
+      background: #222222;
+      border: 1px solid #333;
+      border-radius: 8px;
+      padding: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .tag-view-card:hover {
+      background: #2a2a2a;
+    }
+
+    .tag-view-card-deck {
+      font-size: 0.8rem;
+      color: #a0a0a0;
+      margin-bottom: 0.35rem;
+    }
+
+    .tag-view-card-content {
+      font-size: 1rem;
+      color: #e8e8e8;
+    }
   </style>
 </head>
 <body>
@@ -826,6 +1081,13 @@
 
   <!-- Deck List View -->
   <div class="deck-list-area" id="deckListArea"></div>
+
+  <!-- Tag View (shown when viewing all cards with a tag) -->
+  <div class="tag-view" id="tagView">
+    <button class="back-link" onclick="closeTagView()">&#8592; All Decks</button>
+    <div class="tag-view-title" id="tagViewTitle"></div>
+    <div class="tag-view-cards" id="tagViewCards"></div>
+  </div>
 
   <!-- Study View (shown when a deck is selected) -->
   <div class="study-view" id="studyView">
@@ -848,6 +1110,9 @@
     let currentDeckId = null;
     let currentIndex = 0;
     let addFormType = 'basic';
+    let originalDeckOrder = []; // Store original card IDs when entering a deck
+    let activeTagFilter = null; // Current tag filter in study view
+    let currentTagView = null; // Tag being viewed in tag view
 
     // --- Persistence ---
 
@@ -964,20 +1229,61 @@
       renderDeckList();
     }
 
+    // --- Tag helpers ---
+
+    function getAllTags() {
+      const tagSet = new Set();
+      cards.forEach(c => {
+        if (c.tags && Array.isArray(c.tags)) {
+          c.tags.forEach(t => tagSet.add(t.toLowerCase()));
+        }
+      });
+      return Array.from(tagSet).sort();
+    }
+
+    function getDeckTags(deckId) {
+      const tagSet = new Set();
+      cards.filter(c => c.deckId === deckId).forEach(c => {
+        if (c.tags && Array.isArray(c.tags)) {
+          c.tags.forEach(t => tagSet.add(t.toLowerCase()));
+        }
+      });
+      return Array.from(tagSet).sort();
+    }
+
+    function parseTags(str) {
+      if (!str) return [];
+      return str.split(',')
+        .map(t => t.trim().toLowerCase())
+        .filter(t => t.length > 0);
+    }
+
+    function getCardContent(card) {
+      const type = card.type || 'basic';
+      if (type === 'cloze') return card.text || '';
+      if (type === 'mc') return card.front + ' ' + (card.options || []).join(' ');
+      return (card.front || '') + ' ' + (card.back || '');
+    }
+
+    function getCardsByTag(tag) {
+      return cards.filter(c => c.tags && c.tags.includes(tag.toLowerCase()));
+    }
+
     // --- Card operations ---
 
     function addCard(cardData) {
+      const tags = cardData.tags || [];
       if (cardData.type === 'reverse') {
         const idA = crypto.randomUUID();
         const idB = crypto.randomUUID();
-        cards.push({ id: idA, type: 'reverse', front: cardData.front, back: cardData.back, deckId: currentDeckId, reverseId: idB });
-        cards.push({ id: idB, type: 'reverse', front: cardData.back, back: cardData.front, deckId: currentDeckId, reverseId: idA });
+        cards.push({ id: idA, type: 'reverse', front: cardData.front, back: cardData.back, deckId: currentDeckId, reverseId: idB, tags });
+        cards.push({ id: idB, type: 'reverse', front: cardData.back, back: cardData.front, deckId: currentDeckId, reverseId: idA, tags });
       } else if (cardData.type === 'cloze') {
-        cards.push({ id: crypto.randomUUID(), type: 'cloze', text: cardData.text, deckId: currentDeckId });
+        cards.push({ id: crypto.randomUUID(), type: 'cloze', text: cardData.text, deckId: currentDeckId, tags });
       } else if (cardData.type === 'mc') {
-        cards.push({ id: crypto.randomUUID(), type: 'mc', front: cardData.front, options: cardData.options, correctIndex: cardData.correctIndex, deckId: currentDeckId });
+        cards.push({ id: crypto.randomUUID(), type: 'mc', front: cardData.front, options: cardData.options, correctIndex: cardData.correctIndex, deckId: currentDeckId, tags });
       } else {
-        cards.push({ id: crypto.randomUUID(), type: 'basic', front: cardData.front, back: cardData.back, deckId: currentDeckId });
+        cards.push({ id: crypto.randomUUID(), type: 'basic', front: cardData.front, back: cardData.back, deckId: currentDeckId, tags });
       }
       saveCards();
       const deckCards = getDeckCards();
@@ -1085,6 +1391,17 @@
           </div>`;
       }
 
+      // Add tags field
+      const currentTags = (card.tags || []).join(', ');
+      fieldsHtml += `
+        <div class="card-section">
+          <div class="card-label">Tags</div>
+          <div class="tag-input-wrapper">
+            <input type="text" class="tag-input" id="editTagsInput" value="${escapeHtml(currentTags)}" placeholder="Tags (comma-separated)" autocomplete="off">
+            <div class="tag-autocomplete" id="editTagAutocomplete"></div>
+          </div>
+        </div>`;
+
       area.innerHTML = `
         <div class="card-container edit-form">
           ${fieldsHtml}
@@ -1099,6 +1416,10 @@
           <button disabled>Next &#8594;</button>
         </div>
       `;
+
+      // Set up tag autocomplete for edit form
+      setupTagAutocomplete('editTagsInput', 'editTagAutocomplete');
+
       const firstInput = area.querySelector('textarea, input[type="text"]');
       if (firstInput) {
         firstInput.focus();
@@ -1138,6 +1459,18 @@
         card.front = front;
         card.back = back;
       }
+
+      // Save tags
+      const tagsInput = document.getElementById('editTagsInput');
+      if (tagsInput) {
+        card.tags = parseTags(tagsInput.value);
+        // If this is a reverse card, also update its sibling
+        if (card.type === 'reverse' && card.reverseId) {
+          const sibling = cards.find(c => c.id === card.reverseId);
+          if (sibling) sibling.tags = card.tags;
+        }
+      }
+
       saveCards();
       renderStudy();
     }
@@ -1155,8 +1488,49 @@
       renderStudy();
     }
 
+    function resetDeck() {
+      if (originalDeckOrder.length === 0) return;
+
+      // Get current deck cards and remove them from the cards array
+      const deckCards = getDeckCards();
+      const otherCards = cards.filter(c => c.deckId !== currentDeckId);
+
+      // Reorder deck cards according to original order
+      const reorderedDeckCards = [];
+      for (const id of originalDeckOrder) {
+        const card = deckCards.find(c => c.id === id);
+        if (card) reorderedDeckCards.push(card);
+      }
+      // Add any new cards that weren't in the original order
+      for (const card of deckCards) {
+        if (!originalDeckOrder.includes(card.id)) {
+          reorderedDeckCards.push(card);
+        }
+      }
+
+      // Find where deck cards should be inserted (first deck card position)
+      const firstDeckCardIdx = cards.findIndex(c => c.deckId === currentDeckId);
+      if (firstDeckCardIdx === -1) {
+        cards = [...otherCards, ...reorderedDeckCards];
+      } else {
+        cards = [
+          ...otherCards.slice(0, firstDeckCardIdx),
+          ...reorderedDeckCards,
+          ...otherCards.slice(firstDeckCardIdx)
+        ];
+      }
+
+      saveCards();
+      currentIndex = 0;
+      renderStudy();
+    }
+
     function getDeckCards() {
-      return cards.filter(c => c.deckId === currentDeckId);
+      let filtered = cards.filter(c => c.deckId === currentDeckId);
+      if (activeTagFilter) {
+        filtered = filtered.filter(c => c.tags && c.tags.includes(activeTagFilter));
+      }
+      return filtered;
     }
 
     // --- Navigation ---
@@ -1164,7 +1538,11 @@
     function selectDeck(id) {
       currentDeckId = id;
       currentIndex = 0;
+      activeTagFilter = null;
+      // Save original card order for this deck
+      originalDeckOrder = cards.filter(c => c.deckId === id).map(c => c.id);
       document.getElementById('deckListArea').style.display = 'none';
+      document.getElementById('tagView').classList.remove('active');
       document.getElementById('studyView').classList.add('active');
       const deck = decks.find(d => d.id === id);
       document.getElementById('deckTitle').textContent = deck ? deck.name : '';
@@ -1173,6 +1551,7 @@
 
     function goBack() {
       currentDeckId = null;
+      activeTagFilter = null;
       document.getElementById('studyView').classList.remove('active');
       document.getElementById('deckListArea').style.display = '';
       // Reset add form state
@@ -1181,17 +1560,106 @@
       renderDeckList();
     }
 
+    function openTagView(tag) {
+      currentTagView = tag.toLowerCase();
+      document.getElementById('deckListArea').style.display = 'none';
+      document.getElementById('studyView').classList.remove('active');
+      document.getElementById('tagView').classList.add('active');
+      renderTagView();
+    }
+
+    function closeTagView() {
+      currentTagView = null;
+      document.getElementById('tagView').classList.remove('active');
+      document.getElementById('deckListArea').style.display = '';
+      renderDeckList();
+    }
+
+    function renderTagView() {
+      const tagCards = getCardsByTag(currentTagView);
+      document.getElementById('tagViewTitle').innerHTML = `
+        <span class="tag">${escapeHtml(currentTagView)}</span>
+        <span style="color:#a0a0a0;font-weight:400;">${tagCards.length} card${tagCards.length !== 1 ? 's' : ''}</span>
+      `;
+
+      let html = '';
+      for (const card of tagCards) {
+        const deck = decks.find(d => d.id === card.deckId);
+        const deckName = deck ? deck.name : 'Unknown deck';
+        const content = getCardContent(card);
+        const preview = content.length > 100 ? content.substring(0, 100) + '...' : content;
+        html += `
+          <div class="tag-view-card" onclick="goToCard('${card.id}')">
+            <div class="tag-view-card-deck">${escapeHtml(deckName)}</div>
+            <div class="tag-view-card-content">${escapeHtml(preview)}</div>
+          </div>
+        `;
+      }
+      document.getElementById('tagViewCards').innerHTML = html || '<div class="empty-state">No cards with this tag.</div>';
+    }
+
+    function goToCard(cardId) {
+      const card = cards.find(c => c.id === cardId);
+      if (!card) return;
+      currentDeckId = card.deckId;
+      activeTagFilter = null;
+      const deckCards = cards.filter(c => c.deckId === currentDeckId);
+      currentIndex = deckCards.findIndex(c => c.id === cardId);
+      if (currentIndex < 0) currentIndex = 0;
+      originalDeckOrder = deckCards.map(c => c.id);
+      document.getElementById('tagView').classList.remove('active');
+      document.getElementById('deckListArea').style.display = 'none';
+      document.getElementById('studyView').classList.add('active');
+      const deck = decks.find(d => d.id === currentDeckId);
+      document.getElementById('deckTitle').textContent = deck ? deck.name : '';
+      renderStudy();
+    }
+
+    function setTagFilter(tag) {
+      if (activeTagFilter === tag) {
+        activeTagFilter = null;
+      } else {
+        activeTagFilter = tag;
+      }
+      currentIndex = 0;
+      renderStudy();
+    }
+
+    function clearTagFilter() {
+      activeTagFilter = null;
+      currentIndex = 0;
+      renderStudy();
+    }
+
     // --- Rendering ---
 
     function renderDeckList() {
       const area = document.getElementById('deckListArea');
+      const allTags = getAllTags();
+
+      // Search section
+      let html = `
+        <div class="search-section">
+          <input type="text" class="search-input" id="searchInput" placeholder="Search cards by content or tag..." oninput="handleSearch(this.value)">
+          <div class="search-results" id="searchResults"></div>
+        </div>
+      `;
+
+      // Tags overview (if any tags exist)
+      if (allTags.length > 0) {
+        html += '<div class="filter-section"><span class="filter-label">Tags:</span><div class="filter-tags">';
+        for (const tag of allTags) {
+          html += `<button class="filter-tag" onclick="openTagView('${escapeHtml(tag)}')">${escapeHtml(tag)}</button>`;
+        }
+        html += '</div></div>';
+      }
 
       if (decks.length === 0) {
-        area.innerHTML = `
+        html += `
           <div class="deck-empty-state">No decks yet.<br>Create your first deck below.</div>
         `;
       } else {
-        let html = '<div class="deck-grid">';
+        html += '<div class="deck-grid">';
         for (const deck of decks) {
           const count = cards.filter(c => c.deckId === deck.id).length;
           html += `
@@ -1206,8 +1674,8 @@
           `;
         }
         html += '</div>';
-        area.innerHTML = html;
       }
+      area.innerHTML = html;
 
       // Always show create deck section
       const existing = document.getElementById('createDeckSection');
@@ -1268,6 +1736,57 @@
       `;
     }
 
+    function handleSearch(query) {
+      const results = document.getElementById('searchResults');
+      const trimmed = query.trim().toLowerCase();
+
+      if (trimmed.length < 2) {
+        results.innerHTML = '';
+        return;
+      }
+
+      const matches = [];
+      for (const card of cards) {
+        const content = getCardContent(card).toLowerCase();
+        const tags = (card.tags || []).join(' ').toLowerCase();
+        if (content.includes(trimmed) || tags.includes(trimmed)) {
+          matches.push(card);
+        }
+      }
+
+      if (matches.length === 0) {
+        results.innerHTML = '<div class="empty-state" style="margin:1rem 0;font-size:1rem;">No matching cards found.</div>';
+        return;
+      }
+
+      let html = '';
+      for (const card of matches.slice(0, 10)) {
+        const deck = decks.find(d => d.id === card.deckId);
+        const deckName = deck ? deck.name : 'Unknown deck';
+        const content = getCardContent(card);
+        const preview = content.length > 80 ? content.substring(0, 80) + '...' : content;
+
+        // Highlight matching text
+        const highlightedPreview = escapeHtml(preview).replace(
+          new RegExp(`(${escapeHtml(trimmed)})`, 'gi'),
+          '<span class="search-highlight">$1</span>'
+        );
+
+        html += `
+          <div class="search-result-card" onclick="goToCard('${card.id}')">
+            <div class="search-result-deck">${escapeHtml(deckName)}</div>
+            <div class="search-result-content">${highlightedPreview}</div>
+          </div>
+        `;
+      }
+
+      if (matches.length > 10) {
+        html += `<div style="color:#a0a0a0;font-size:0.9rem;text-align:center;margin-top:0.5rem;">+ ${matches.length - 10} more results</div>`;
+      }
+
+      results.innerHTML = html;
+    }
+
     function renderCloze(text, mode) {
       // Parse {{answer}} patterns
       return escapeHtml(text).replace(/\{\{(.+?)\}\}/g, (match, answer) => {
@@ -1295,16 +1814,46 @@
 
     function renderStudy() {
       const area = document.getElementById('studyArea');
+      const allDeckCards = cards.filter(c => c.deckId === currentDeckId);
+      const deckTags = getDeckTags(currentDeckId);
       const deckCards = getDeckCards();
 
+      // Build tag filter section
+      let filterHtml = '';
+      if (deckTags.length > 0) {
+        filterHtml = '<div class="filter-section"><span class="filter-label">Filter:</span><div class="filter-tags">';
+        for (const tag of deckTags) {
+          const isActive = activeTagFilter === tag ? ' active' : '';
+          filterHtml += `<button class="filter-tag${isActive}" onclick="setTagFilter('${escapeHtml(tag)}')">${escapeHtml(tag)}</button>`;
+        }
+        filterHtml += '</div>';
+        if (activeTagFilter) {
+          filterHtml += `<button class="clear-filter" onclick="clearTagFilter()">Clear filter</button>`;
+        }
+        filterHtml += '</div>';
+      }
+
       if (deckCards.length === 0) {
-        area.innerHTML = '<div class="empty-state">No cards in this deck.<br>Add your first card below.</div>';
+        let msg = activeTagFilter
+          ? `No cards with tag "${escapeHtml(activeTagFilter)}".<br><button class="clear-filter" onclick="clearTagFilter()" style="margin-top:0.5rem;">Clear filter</button>`
+          : 'No cards in this deck.<br>Add your first card below.';
+        area.innerHTML = filterHtml + `<div class="empty-state">${msg}</div>`;
         return;
       }
 
       const card = deckCards[currentIndex];
       const type = card.type || 'basic';
       let cardHtml = '';
+
+      // Build tags display for this card
+      let cardTagsHtml = '';
+      if (card.tags && card.tags.length > 0) {
+        cardTagsHtml = '<div class="card-tags"><div class="tags-container">';
+        for (const tag of card.tags) {
+          cardTagsHtml += `<span class="tag" onclick="openTagView('${escapeHtml(tag)}')">${escapeHtml(tag)}</span>`;
+        }
+        cardTagsHtml += '</div></div>';
+      }
 
       if (type === 'cloze') {
         cardHtml = `
@@ -1374,7 +1923,9 @@
       }
 
       area.innerHTML = `
+        ${filterHtml}
         ${cardHtml}
+        ${cardTagsHtml}
         <div class="controls">
           <button onclick="prevCard()" ${currentIndex === 0 ? 'disabled' : ''}>&#8592; Prev</button>
           <span class="counter">${currentIndex + 1} / ${deckCards.length}</span>
@@ -1382,6 +1933,7 @@
         </div>
         <div class="card-actions">
           <button class="edit-btn" onclick="shuffleDeck()" ${deckCards.length < 2 ? 'disabled' : ''}>Shuffle</button>
+          <button class="edit-btn" onclick="resetDeck()" ${deckCards.length < 2 ? 'disabled' : ''}>Reset</button>
           <button class="edit-btn" onclick="editCard('${card.id}')">Edit</button>
           <button class="delete-btn" onclick="deleteCard('${card.id}')">Delete</button>
         </div>
@@ -1452,8 +2004,71 @@
           </div>`;
         }
       }
+
+      // Tags input with autocomplete
+      html += `
+        <div class="tag-input-wrapper">
+          <input type="text" class="tag-input" id="tagsInput" placeholder="Tags (comma-separated, e.g. biology, cells)" autocomplete="off">
+          <div class="tag-autocomplete" id="tagAutocomplete"></div>
+        </div>
+      `;
+
       html += '<button type="submit">Add Card</button>';
       form.innerHTML = html;
+
+      // Set up tag autocomplete
+      setupTagAutocomplete('tagsInput', 'tagAutocomplete');
+    }
+
+    function setupTagAutocomplete(inputId, dropdownId) {
+      const input = document.getElementById(inputId);
+      const dropdown = document.getElementById(dropdownId);
+      if (!input || !dropdown) return;
+
+      input.addEventListener('input', () => {
+        const value = input.value;
+        const lastComma = value.lastIndexOf(',');
+        const currentTag = (lastComma >= 0 ? value.substring(lastComma + 1) : value).trim().toLowerCase();
+
+        if (currentTag.length < 1) {
+          dropdown.classList.remove('open');
+          return;
+        }
+
+        const allTags = getAllTags();
+        const matches = allTags.filter(t => t.startsWith(currentTag) && t !== currentTag);
+
+        if (matches.length === 0) {
+          dropdown.classList.remove('open');
+          return;
+        }
+
+        dropdown.innerHTML = matches.slice(0, 5).map(tag => {
+          const safeTag = tag.replace(/'/g, "\\'");
+          return `<div class="tag-autocomplete-item" onmousedown="selectTagAutocomplete('${inputId}', '${safeTag}')">${escapeHtml(tag)}</div>`;
+        }).join('');
+        dropdown.classList.add('open');
+      });
+
+      input.addEventListener('blur', () => {
+        setTimeout(() => dropdown.classList.remove('open'), 150);
+      });
+    }
+
+    function selectTagAutocomplete(inputId, tag) {
+      const input = document.getElementById(inputId);
+      const value = input.value;
+      const lastComma = value.lastIndexOf(',');
+
+      if (lastComma >= 0) {
+        input.value = value.substring(0, lastComma + 1) + ' ' + tag + ', ';
+      } else {
+        input.value = tag + ', ';
+      }
+
+      input.focus();
+      const dropdownId = inputId === 'tagsInput' ? 'tagAutocomplete' : 'editTagAutocomplete';
+      document.getElementById(dropdownId)?.classList.remove('open');
     }
 
     function setAddFormType(type) {
@@ -1474,17 +2089,20 @@
     // Submit new card
     document.getElementById('addForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      const tagsInput = document.getElementById('tagsInput');
+      const tags = parseTags(tagsInput ? tagsInput.value : '');
+
       if (addFormType === 'basic' || addFormType === 'reverse') {
         const front = document.getElementById('frontInput').value.trim();
         const back = document.getElementById('backInput').value.trim();
         if (!front || !back) return;
-        addCard({ type: addFormType, front, back });
+        addCard({ type: addFormType, front, back, tags });
         document.getElementById('frontInput').value = '';
         document.getElementById('backInput').value = '';
       } else if (addFormType === 'cloze') {
         const text = document.getElementById('clozeInput').value.trim();
         if (!text || !text.includes('{{')) return;
-        addCard({ type: 'cloze', text });
+        addCard({ type: 'cloze', text, tags });
         document.getElementById('clozeInput').value = '';
       } else if (addFormType === 'mc') {
         const front = document.getElementById('frontInput').value.trim();
@@ -1497,10 +2115,11 @@
         }
         const correctRadio = document.querySelector('input[name="mcCorrect"]:checked');
         if (!correctRadio) return;
-        addCard({ type: 'mc', front, options, correctIndex: parseInt(correctRadio.value) });
+        addCard({ type: 'mc', front, options, correctIndex: parseInt(correctRadio.value), tags });
         document.getElementById('frontInput').value = '';
         for (let i = 0; i < 4; i++) document.getElementById(`mcOpt${i}`).value = '';
       }
+      if (tagsInput) tagsInput.value = '';
     });
 
     // Keyboard shortcuts
