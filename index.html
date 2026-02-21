@@ -107,60 +107,90 @@
       background: rgba(255,255,255,0.1);
     }
 
-    .deck-inline-rename {
+    /* Rename Modal Overlay */
+    .rename-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.7);
       display: flex;
-      gap: 0.5rem;
       align-items: center;
-      padding: 1.25rem;
-      background: #222222;
-      border: 1px solid #333;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
     }
 
-    .deck-inline-rename input {
-      flex: 1;
+    .rename-modal {
+      background: #222222;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 450px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .rename-modal-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #e8e8e8;
+      margin-bottom: 1.25rem;
+    }
+
+    .rename-modal input {
+      width: 100%;
       background: #1a1a1a;
       border: 1px solid #333;
       color: #e8e8e8;
-      padding: 0.5rem 0.75rem;
-      border-radius: 6px;
-      font-size: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 8px;
+      font-size: 1.25rem;
       font-family: inherit;
-      min-width: 0;
+      margin-bottom: 1.25rem;
     }
 
-    .deck-inline-rename input:focus {
+    .rename-modal input:focus {
       outline: none;
       border-color: #555;
     }
 
-    .deck-inline-rename button {
-      background: none;
-      border: none;
+    .rename-modal-buttons {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: flex-end;
+    }
+
+    .rename-modal-buttons button {
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
       cursor: pointer;
       font-size: 1rem;
-      padding: 0.25rem 0.4rem;
-      border-radius: 4px;
-      line-height: 1;
-      transition: color 0.2s, background 0.2s;
+      font-weight: 600;
+      transition: background 0.2s, opacity 0.2s;
     }
 
-    .deck-inline-rename .rename-save {
-      color: #6d6;
-    }
-
-    .deck-inline-rename .rename-save:hover {
-      background: rgba(100,220,100,0.1);
-    }
-
-    .deck-inline-rename .rename-cancel {
+    .rename-cancel-btn {
+      background: none;
+      border: 1px solid #333;
       color: #a0a0a0;
     }
 
-    .deck-inline-rename .rename-cancel:hover {
+    .rename-cancel-btn:hover {
+      background: #2a2a2a;
       color: #e8e8e8;
-      background: rgba(255,255,255,0.05);
+    }
+
+    .rename-save-btn {
+      background: #fff;
+      border: none;
+      color: #161616;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+
+    .rename-save-btn:hover {
+      opacity: 0.85;
     }
 
     .deck-confirm-delete {
@@ -633,8 +663,160 @@
       transition: opacity 0.2s;
     }
 
-    .add-form button:hover {
+    .add-form button[type="submit"]:hover {
       opacity: 0.85;
+    }
+
+    /* Card Type Selector */
+    .type-selector {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .type-btn {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #a0a0a0;
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .type-btn:hover {
+      background: #2a2a2a;
+      color: #e8e8e8;
+    }
+
+    .type-btn.active {
+      background: #fff;
+      border-color: #fff;
+      color: #161616;
+      font-weight: 600;
+    }
+
+    .type-hint {
+      font-size: 0.8rem;
+      color: #a0a0a0;
+      font-style: italic;
+    }
+
+    /* Add form inputs (for MC options) */
+    .add-form input[type="text"] {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #e8e8e8;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .add-form input[type="text"]::placeholder {
+      color: #a0a0a0;
+    }
+
+    .add-form input[type="text"]:focus {
+      outline: none;
+      border-color: #555;
+    }
+
+    .mc-option-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .mc-correct-label {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #a0a0a0;
+      white-space: nowrap;
+    }
+
+    .mc-correct-label input[type="radio"] {
+      accent-color: #5a9a5a;
+    }
+
+    /* Cloze styles */
+    .cloze-blank {
+      display: inline-block;
+      min-width: 4em;
+      border-bottom: 2px solid #a0a0a0;
+      margin: 0 0.15em;
+    }
+
+    .cloze-answer {
+      color: #7bc47b;
+      font-weight: 600;
+    }
+
+    /* MC study options */
+    .mc-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      width: 100%;
+      margin-top: 1rem;
+    }
+
+    .mc-option {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #e8e8e8;
+      padding: 0.7rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      text-align: left;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .mc-option:hover:not(.correct):not(.wrong):not(.dimmed) {
+      background: #2a2a2a;
+      border-color: #444;
+    }
+
+    .mc-option.correct {
+      background: rgba(90,154,90,0.2);
+      border-color: #5a9a5a;
+      color: #7bc47b;
+      cursor: default;
+    }
+
+    .mc-option.wrong {
+      background: rgba(200,60,60,0.15);
+      border-color: #c33;
+      color: #e55;
+      cursor: default;
+    }
+
+    .mc-option.dimmed {
+      opacity: 0.4;
+      cursor: default;
+    }
+
+    /* Edit form inputs */
+    .edit-form input[type="text"] {
+      background: #1a1a1a;
+      border: 1px solid #333;
+      color: #e8e8e8;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    .edit-form input[type="text"]:focus {
+      outline: none;
+      border-color: #555;
     }
   </style>
 </head>
@@ -653,11 +835,7 @@
 
     <div class="add-section">
       <button class="add-toggle" id="addToggle">+ Add New Card</button>
-      <form class="add-form" id="addForm">
-        <textarea id="frontInput" placeholder="Front (question)" rows="2"></textarea>
-        <textarea id="backInput" placeholder="Back (answer)" rows="2"></textarea>
-        <button type="submit">Add Card</button>
-      </form>
+      <form class="add-form" id="addForm"></form>
     </div>
   </div>
 
@@ -669,6 +847,7 @@
     let decks = [];
     let currentDeckId = null;
     let currentIndex = 0;
+    let addFormType = 'basic';
 
     // --- Persistence ---
 
@@ -692,6 +871,9 @@
       } catch {
         cards = [];
       }
+
+      // Migration: assign type to cards missing it
+      cards.forEach(c => { if (!c.type) c.type = 'basic'; });
 
       // Migration: assign orphan cards to a "General" deck
       const orphans = cards.filter(c => !c.deckId);
@@ -731,40 +913,72 @@
     function renameDeck(id) {
       const deck = decks.find(d => d.id === id);
       if (!deck) return;
-      const deckCard = document.querySelector(`[data-deck-id="${id}"]`);
-      if (!deckCard) return;
-      deckCard.onclick = null;
-      deckCard.outerHTML = `
-        <div class="deck-inline-rename" data-deck-id="${id}">
-          <input type="text" id="renameInput-${id}" value="${escapeHtml(deck.name)}" maxlength="100">
-          <button class="rename-save" onclick="saveRename('${id}')" title="Save">&#10003;</button>
-          <button class="rename-cancel" onclick="renderDeckList()" title="Cancel">&#10005;</button>
+
+      // Create modal overlay
+      const overlay = document.createElement('div');
+      overlay.className = 'rename-modal-overlay';
+      overlay.id = 'renameModalOverlay';
+      overlay.innerHTML = `
+        <div class="rename-modal">
+          <div class="rename-modal-title">Rename Deck</div>
+          <input type="text" id="renameInput" value="${escapeHtml(deck.name)}" maxlength="100" placeholder="Deck name">
+          <div class="rename-modal-buttons">
+            <button class="rename-cancel-btn" onclick="closeRenameModal()">Cancel</button>
+            <button class="rename-save-btn" onclick="saveRename('${id}')">Save</button>
+          </div>
         </div>
       `;
-      const input = document.getElementById(`renameInput-${id}`);
+      document.body.appendChild(overlay);
+
+      // Focus input and select all text
+      const input = document.getElementById('renameInput');
       input.focus();
-      input.selectionStart = input.selectionEnd = input.value.length;
+      input.select();
+
+      // Handle keyboard events
       input.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') { e.preventDefault(); saveRename(id); }
-        if (e.key === 'Escape') renderDeckList();
+        if (e.key === 'Escape') closeRenameModal();
+      });
+
+      // Close on overlay click (outside modal)
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeRenameModal();
       });
     }
 
+    function closeRenameModal() {
+      const overlay = document.getElementById('renameModalOverlay');
+      if (overlay) overlay.remove();
+    }
+
     function saveRename(id) {
-      const input = document.getElementById(`renameInput-${id}`);
+      const input = document.getElementById('renameInput');
       const trimmed = input.value.trim();
       if (!trimmed) return;
       const deck = decks.find(d => d.id === id);
       if (!deck) return;
       deck.name = trimmed;
       saveDecks();
+      closeRenameModal();
       renderDeckList();
     }
 
     // --- Card operations ---
 
-    function addCard(front, back) {
-      cards.push({ id: crypto.randomUUID(), front, back, deckId: currentDeckId });
+    function addCard(cardData) {
+      if (cardData.type === 'reverse') {
+        const idA = crypto.randomUUID();
+        const idB = crypto.randomUUID();
+        cards.push({ id: idA, type: 'reverse', front: cardData.front, back: cardData.back, deckId: currentDeckId, reverseId: idB });
+        cards.push({ id: idB, type: 'reverse', front: cardData.back, back: cardData.front, deckId: currentDeckId, reverseId: idA });
+      } else if (cardData.type === 'cloze') {
+        cards.push({ id: crypto.randomUUID(), type: 'cloze', text: cardData.text, deckId: currentDeckId });
+      } else if (cardData.type === 'mc') {
+        cards.push({ id: crypto.randomUUID(), type: 'mc', front: cardData.front, options: cardData.options, correctIndex: cardData.correctIndex, deckId: currentDeckId });
+      } else {
+        cards.push({ id: crypto.randomUUID(), type: 'basic', front: cardData.front, back: cardData.back, deckId: currentDeckId });
+      }
       saveCards();
       const deckCards = getDeckCards();
       currentIndex = deckCards.length - 1;
@@ -772,7 +986,12 @@
     }
 
     function deleteCard(id) {
-      cards = cards.filter(c => c.id !== id);
+      const card = cards.find(c => c.id === id);
+      if (card && card.type === 'reverse' && card.reverseId) {
+        cards = cards.filter(c => c.id !== id && c.id !== card.reverseId);
+      } else {
+        cards = cards.filter(c => c.id !== id);
+      }
       saveCards();
       const deckCards = getDeckCards();
       if (currentIndex >= deckCards.length) currentIndex = Math.max(0, deckCards.length - 1);
@@ -828,9 +1047,34 @@
       if (!card) return;
       const area = document.getElementById('studyArea');
       const deckCards = getDeckCards();
+      const type = card.type || 'basic';
 
-      area.innerHTML = `
-        <div class="card-container edit-form">
+      let fieldsHtml = '';
+      if (type === 'cloze') {
+        fieldsHtml = `
+          <div class="card-section">
+            <div class="card-label">Text (use {{answer}} for blanks)</div>
+            <textarea id="editClozeText" rows="3">${escapeHtml(card.text)}</textarea>
+          </div>`;
+      } else if (type === 'mc') {
+        fieldsHtml = `
+          <div class="card-section">
+            <div class="card-label">Question</div>
+            <textarea id="editFront" rows="2">${escapeHtml(card.front)}</textarea>
+          </div>`;
+        for (let i = 0; i < 4; i++) {
+          const val = card.options && card.options[i] ? escapeHtml(card.options[i]) : '';
+          const checked = card.correctIndex === i ? 'checked' : '';
+          fieldsHtml += `
+          <div class="card-section">
+            <div class="mc-option-row">
+              <input type="text" id="editOpt${i}" value="${val}" placeholder="Option ${i + 1}">
+              <label class="mc-correct-label"><input type="radio" name="editCorrect" value="${i}" ${checked}> Correct</label>
+            </div>
+          </div>`;
+        }
+      } else {
+        fieldsHtml = `
           <div class="card-section">
             <div class="card-label">Question</div>
             <textarea id="editFront" rows="2">${escapeHtml(card.front)}</textarea>
@@ -838,7 +1082,12 @@
           <div class="card-section">
             <div class="card-label">Answer</div>
             <textarea id="editBack" rows="2">${escapeHtml(card.back)}</textarea>
-          </div>
+          </div>`;
+      }
+
+      area.innerHTML = `
+        <div class="card-container edit-form">
+          ${fieldsHtml}
           <div class="edit-form-buttons">
             <button class="edit-cancel-btn" onclick="renderStudy()">Cancel</button>
             <button class="edit-save-btn" onclick="saveCardEdit('${id}')">Save</button>
@@ -850,19 +1099,45 @@
           <button disabled>Next &#8594;</button>
         </div>
       `;
-      const frontEl = document.getElementById('editFront');
-      frontEl.focus();
-      frontEl.selectionStart = frontEl.selectionEnd = frontEl.value.length;
+      const firstInput = area.querySelector('textarea, input[type="text"]');
+      if (firstInput) {
+        firstInput.focus();
+        if (firstInput.setSelectionRange) {
+          firstInput.selectionStart = firstInput.selectionEnd = firstInput.value.length;
+        }
+      }
     }
 
     function saveCardEdit(id) {
-      const front = document.getElementById('editFront').value.trim();
-      const back = document.getElementById('editBack').value.trim();
-      if (!front || !back) return;
       const card = cards.find(c => c.id === id);
       if (!card) return;
-      card.front = front;
-      card.back = back;
+      const type = card.type || 'basic';
+
+      if (type === 'cloze') {
+        const text = document.getElementById('editClozeText').value.trim();
+        if (!text) return;
+        card.text = text;
+      } else if (type === 'mc') {
+        const front = document.getElementById('editFront').value.trim();
+        if (!front) return;
+        const options = [];
+        for (let i = 0; i < 4; i++) {
+          const val = document.getElementById(`editOpt${i}`).value.trim();
+          if (!val) return;
+          options.push(val);
+        }
+        const correctRadio = document.querySelector('input[name="editCorrect"]:checked');
+        if (!correctRadio) return;
+        card.front = front;
+        card.options = options;
+        card.correctIndex = parseInt(correctRadio.value);
+      } else {
+        const front = document.getElementById('editFront').value.trim();
+        const back = document.getElementById('editBack').value.trim();
+        if (!front || !back) return;
+        card.front = front;
+        card.back = back;
+      }
       saveCards();
       renderStudy();
     }
@@ -902,6 +1177,7 @@
       document.getElementById('deckListArea').style.display = '';
       // Reset add form state
       document.getElementById('addForm').classList.remove('open');
+      addFormType = 'basic';
       renderDeckList();
     }
 
@@ -992,6 +1268,31 @@
       `;
     }
 
+    function renderCloze(text, mode) {
+      // Parse {{answer}} patterns
+      return escapeHtml(text).replace(/\{\{(.+?)\}\}/g, (match, answer) => {
+        if (mode === 'front') {
+          return '<span class="cloze-blank">&nbsp;</span>';
+        }
+        return '<span class="cloze-answer">' + answer + '</span>';
+      });
+    }
+
+    function selectMcOption(cardId, selectedIndex, correctIndex) {
+      const btns = document.querySelectorAll('.mc-option');
+      btns.forEach((btn, i) => {
+        btn.onclick = null;
+        if (i === correctIndex) {
+          btn.classList.add('correct');
+        } else if (i === selectedIndex && selectedIndex !== correctIndex) {
+          btn.classList.add('wrong');
+        } else {
+          btn.classList.add('dimmed');
+        }
+      });
+      document.getElementById('answerSection').classList.remove('answer-hidden');
+    }
+
     function renderStudy() {
       const area = document.getElementById('studyArea');
       const deckCards = getDeckCards();
@@ -1002,27 +1303,78 @@
       }
 
       const card = deckCards[currentIndex];
+      const type = card.type || 'basic';
+      let cardHtml = '';
+
+      if (type === 'cloze') {
+        cardHtml = `
+          <div class="card-container">
+            <div class="card-section">
+              <div class="card-label">Fill in the blank</div>
+              <div class="card-text">${renderCloze(card.text, 'front')}</div>
+            </div>
+            <button class="show-answer-btn" id="showAnswerBtn" onclick="showAnswer()">Show Answer</button>
+            <div id="answerSection" class="answer-hidden">
+              <hr class="card-divider">
+              <div class="card-section">
+                <div class="card-label">Answer</div>
+                <div class="card-text">${renderCloze(card.text, 'back')}</div>
+              </div>
+              <div class="rating-buttons">
+                <button class="btn-easy" onclick="rateCard('${card.id}', 'easy')">Easy</button>
+                <button class="btn-okay" onclick="rateCard('${card.id}', 'okay')">Okay</button>
+                <button class="btn-hard" onclick="rateCard('${card.id}', 'hard')">Hard</button>
+              </div>
+            </div>
+          </div>`;
+      } else if (type === 'mc') {
+        let optionsHtml = '<div class="mc-options">';
+        for (let i = 0; i < card.options.length; i++) {
+          optionsHtml += `<button class="mc-option" onclick="selectMcOption('${card.id}', ${i}, ${card.correctIndex})">${escapeHtml(card.options[i])}</button>`;
+        }
+        optionsHtml += '</div>';
+
+        cardHtml = `
+          <div class="card-container">
+            <div class="card-section">
+              <div class="card-label">Question</div>
+              <div class="card-text">${escapeHtml(card.front)}</div>
+            </div>
+            ${optionsHtml}
+            <div id="answerSection" class="answer-hidden">
+              <div class="rating-buttons" style="margin-top:1rem;">
+                <button class="btn-easy" onclick="rateCard('${card.id}', 'easy')">Easy</button>
+                <button class="btn-okay" onclick="rateCard('${card.id}', 'okay')">Okay</button>
+                <button class="btn-hard" onclick="rateCard('${card.id}', 'hard')">Hard</button>
+              </div>
+            </div>
+          </div>`;
+      } else {
+        // basic and reverse render the same way
+        cardHtml = `
+          <div class="card-container">
+            <div class="card-section">
+              <div class="card-label">Question</div>
+              <div class="card-text">${escapeHtml(card.front)}</div>
+            </div>
+            <button class="show-answer-btn" id="showAnswerBtn" onclick="showAnswer()">Show Answer</button>
+            <div id="answerSection" class="answer-hidden">
+              <hr class="card-divider">
+              <div class="card-section">
+                <div class="card-label">Answer</div>
+                <div class="card-text">${escapeHtml(card.back)}</div>
+              </div>
+              <div class="rating-buttons">
+                <button class="btn-easy" onclick="rateCard('${card.id}', 'easy')">Easy</button>
+                <button class="btn-okay" onclick="rateCard('${card.id}', 'okay')">Okay</button>
+                <button class="btn-hard" onclick="rateCard('${card.id}', 'hard')">Hard</button>
+              </div>
+            </div>
+          </div>`;
+      }
 
       area.innerHTML = `
-        <div class="card-container">
-          <div class="card-section">
-            <div class="card-label">Question</div>
-            <div class="card-text">${escapeHtml(card.front)}</div>
-          </div>
-          <button class="show-answer-btn" id="showAnswerBtn" onclick="showAnswer()">Show Answer</button>
-          <div id="answerSection" class="answer-hidden">
-            <hr class="card-divider">
-            <div class="card-section">
-              <div class="card-label">Answer</div>
-              <div class="card-text">${escapeHtml(card.back)}</div>
-            </div>
-            <div class="rating-buttons">
-              <button class="btn-easy" onclick="rateCard('${card.id}', 'easy')">Easy</button>
-              <button class="btn-okay" onclick="rateCard('${card.id}', 'okay')">Okay</button>
-              <button class="btn-hard" onclick="rateCard('${card.id}', 'hard')">Hard</button>
-            </div>
-          </div>
-        </div>
+        ${cardHtml}
         <div class="controls">
           <button onclick="prevCard()" ${currentIndex === 0 ? 'disabled' : ''}>&#8592; Prev</button>
           <span class="counter">${currentIndex + 1} / ${deckCards.length}</span>
@@ -1062,20 +1414,93 @@
       return div.innerHTML;
     }
 
+    function renderAddForm() {
+      const form = document.getElementById('addForm');
+      const types = [
+        { key: 'basic', label: 'Basic' },
+        { key: 'reverse', label: 'Reverse' },
+        { key: 'cloze', label: 'Cloze' },
+        { key: 'mc', label: 'Multiple Choice' }
+      ];
+      let html = '<div class="type-selector">';
+      for (const t of types) {
+        html += `<button type="button" class="type-btn${addFormType === t.key ? ' active' : ''}" onclick="setAddFormType('${t.key}')">${t.label}</button>`;
+      }
+      html += '</div>';
+
+      if (addFormType === 'basic') {
+        html += `
+          <textarea id="frontInput" placeholder="Front (question)" rows="2"></textarea>
+          <textarea id="backInput" placeholder="Back (answer)" rows="2"></textarea>`;
+      } else if (addFormType === 'reverse') {
+        html += `
+          <div class="type-hint">Creates two cards: A→B and B→A</div>
+          <textarea id="frontInput" placeholder="Side A" rows="2"></textarea>
+          <textarea id="backInput" placeholder="Side B" rows="2"></textarea>`;
+      } else if (addFormType === 'cloze') {
+        html += `
+          <div class="type-hint">Use {{answer}} for blanks, e.g. "The capital of France is {{Paris}}"</div>
+          <textarea id="clozeInput" placeholder="Text with {{answers}} in curly braces" rows="3"></textarea>`;
+      } else if (addFormType === 'mc') {
+        html += `
+          <textarea id="frontInput" placeholder="Question" rows="2"></textarea>`;
+        for (let i = 0; i < 4; i++) {
+          html += `
+          <div class="mc-option-row">
+            <input type="text" id="mcOpt${i}" placeholder="Option ${i + 1}">
+            <label class="mc-correct-label"><input type="radio" name="mcCorrect" value="${i}"${i === 0 ? ' checked' : ''}> Correct</label>
+          </div>`;
+        }
+      }
+      html += '<button type="submit">Add Card</button>';
+      form.innerHTML = html;
+    }
+
+    function setAddFormType(type) {
+      addFormType = type;
+      renderAddForm();
+    }
+
     // Toggle add form
     document.getElementById('addToggle').addEventListener('click', () => {
-      document.getElementById('addForm').classList.toggle('open');
+      const form = document.getElementById('addForm');
+      const wasOpen = form.classList.contains('open');
+      form.classList.toggle('open');
+      if (!wasOpen) {
+        renderAddForm();
+      }
     });
 
     // Submit new card
     document.getElementById('addForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const front = document.getElementById('frontInput').value.trim();
-      const back = document.getElementById('backInput').value.trim();
-      if (!front || !back) return;
-      addCard(front, back);
-      document.getElementById('frontInput').value = '';
-      document.getElementById('backInput').value = '';
+      if (addFormType === 'basic' || addFormType === 'reverse') {
+        const front = document.getElementById('frontInput').value.trim();
+        const back = document.getElementById('backInput').value.trim();
+        if (!front || !back) return;
+        addCard({ type: addFormType, front, back });
+        document.getElementById('frontInput').value = '';
+        document.getElementById('backInput').value = '';
+      } else if (addFormType === 'cloze') {
+        const text = document.getElementById('clozeInput').value.trim();
+        if (!text || !text.includes('{{')) return;
+        addCard({ type: 'cloze', text });
+        document.getElementById('clozeInput').value = '';
+      } else if (addFormType === 'mc') {
+        const front = document.getElementById('frontInput').value.trim();
+        if (!front) return;
+        const options = [];
+        for (let i = 0; i < 4; i++) {
+          const val = document.getElementById(`mcOpt${i}`).value.trim();
+          if (!val) return;
+          options.push(val);
+        }
+        const correctRadio = document.querySelector('input[name="mcCorrect"]:checked');
+        if (!correctRadio) return;
+        addCard({ type: 'mc', front, options, correctIndex: parseInt(correctRadio.value) });
+        document.getElementById('frontInput').value = '';
+        for (let i = 0; i < 4; i++) document.getElementById(`mcOpt${i}`).value = '';
+      }
     });
 
     // Keyboard shortcuts
