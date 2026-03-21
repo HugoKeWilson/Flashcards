@@ -2598,7 +2598,7 @@
 
     // ===== API LAYER =====
 
-    const API_BASE = 'http://localhost:3001/api';
+    const API_BASE = 'https://flashcards-production-dfe9.up.railway.app/api';
     let authToken = localStorage.getItem('flashcards_token') || null;
     let currentUser = JSON.parse(localStorage.getItem('flashcards_user') || 'null');
     let authMode = 'login'; // 'login' | 'register'

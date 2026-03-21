@@ -32,10 +32,30 @@
   .btn-cancel { background: #333; color: #e8e8e8; }
   .btn-cancel:hover { background: #444; }
   #serverError { color: #cf6f6f; font-size: 0.9rem; }
+  #loginScreen { max-width: 360px; margin: 80px auto; }
+  #loginScreen h1 { margin-bottom: 24px; }
+  #loginBox { background: #222; border: 1px solid #333; border-radius: 10px; padding: 28px; }
+  #loginBox p { color: #a0a0a0; font-size: 0.85rem; margin-bottom: 10px; }
+  #loginBox input { width: 100%; padding: 10px 12px; background: #1a1a1a; border: 1px solid #333; border-radius: 6px; color: #e8e8e8; font-size: 0.95rem; margin-bottom: 14px; box-sizing: border-box; }
+  #loginBox input:focus { outline: none; border-color: #555; }
+  #loginBox button { width: 100%; padding: 10px; background: #fff; color: #111; font-weight: 600; border-radius: 6px; border: none; cursor: pointer; font-size: 0.95rem; }
+  #loginBox button:hover { background: #ddd; }
+  #loginError { color: #cf6f6f; font-size: 0.9rem; margin-bottom: 10px; display: none; }
 </style>
 </head>
 <body>
 
+<div id="loginScreen">
+  <h1>Flashcards Admin</h1>
+  <div id="loginBox">
+    <p>Admin password</p>
+    <input type="password" id="adminPassword" placeholder="Enter admin password">
+    <p id="loginError">Wrong password.</p>
+    <button onclick="signIn()">Sign in</button>
+  </div>
+</div>
+
+<div id="mainContent" style="display:none">
 <h1>Flashcards Admin</h1>
 <div id="status"></div>
 <p id="serverError" style="display:none">Could not reach server. Make sure the backend is running.</p>
@@ -73,17 +93,29 @@
 <script>
   const API = 'http://localhost:3001/api/admin';
   let resetUserId = null;
+  let adminSecret = null;
+
+  function authHeaders() {
+    return adminSecret ? { Authorization: `Bearer ${adminSecret}` } : {};
+  }
 
   async function load() {
     try {
-      const res = await fetch(API + '/users');
+      const res = await fetch(API + '/users', { headers: authHeaders() });
       const users = await res.json();
-      const tbody = document.getElementById('userBody');
-      if (!users.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:#a0a0a0">No users yet.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = users.map(u => `
+      renderUsers(users);
+    } catch {
+      document.getElementById('serverError').style.display = '';
+    }
+  }
+
+  function renderUsers(users) {
+    const tbody = document.getElementById('userBody');
+    if (!users.length) {
+      tbody.innerHTML = '<tr><td colspan="6" style="color:#a0a0a0">No users yet.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = users.map(u => `
         <tr>
           <td>${u.id}</td>
           <td><strong>${u.username}</strong></td>
@@ -96,9 +128,6 @@
           </td>
         </tr>
       `).join('');
-    } catch {
-      document.getElementById('serverError').style.display = '';
-    }
   }
 
   function showStatus(msg, isError) {
@@ -128,7 +157,7 @@
     try {
       const res = await fetch(API + '/reset-password', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', ...authHeaders() },
         body: JSON.stringify({ userId: resetUserId, newPassword })
       });
       const data = await res.json();
@@ -143,12 +172,31 @@
   async function deleteUser(id, username) {
     if (!confirm(`Delete user "${username}" and ALL their decks and cards? This cannot be undone.`)) return;
     try {
-      const res = await fetch(API + '/users/' + id, { method: 'DELETE' });
+      const res = await fetch(API + '/users/' + id, { method: 'DELETE', headers: authHeaders() });
       const data = await res.json();
       if (data.ok) { showStatus('User deleted.', false); load(); }
       else showStatus(data.error || 'Failed to delete user.', true);
     } catch {
       showStatus('Could not reach server.', true);
+    }
+  }
+
+  async function signIn() {
+    const pw = document.getElementById('adminPassword').value;
+    if (!pw) return;
+    document.getElementById('loginError').style.display = 'none';
+    try {
+      const res = await fetch(API + '/users', { headers: { Authorization: `Bearer ${pw}` } });
+      if (res.status === 401) { document.getElementById('loginError').style.display = ''; return; }
+      adminSecret = pw;
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainContent').style.display = '';
+      const users = await res.json();
+      renderUsers(users);
+    } catch {
+      document.getElementById('serverError').style.display = '';
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('mainContent').style.display = '';
     }
   }
 
@@ -159,8 +207,10 @@
     if (e.key === 'Enter') submitReset();
     if (e.key === 'Escape') closeModal();
   });
-
-  load();
+  document.getElementById('adminPassword').addEventListener('keydown', e => {
+    if (e.key === 'Enter') signIn();
+  });
 </script>
+</div>
 </body>
 </html>

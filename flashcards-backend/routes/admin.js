@@ -4,6 +4,17 @@ const { db } = require('../database');
 
 const router = express.Router();
 
+// Require ADMIN_SECRET env var if set
+router.use((req, res, next) => {
+  const secret = process.env.ADMIN_SECRET;
+  if (!secret) return next(); // no secret set = local dev, allow all
+  const auth = req.headers.authorization;
+  if (!auth || auth !== `Bearer ${secret}`) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+  next();
+});
+
 // GET /api/admin/users — list all users with deck/card counts
 router.get('/users', (req, res) => {
   db.all(`
