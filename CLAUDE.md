@@ -20,26 +20,26 @@ index.html          # The entire application (markup, styles, logic)
 
 ### index.html layout
 
-| Section     | Lines     | Purpose                              |
-|-------------|-----------|--------------------------------------|
-| `<style>`   | 7-592     | All CSS (dark theme, deck grid, cards, forms, edit form, inline rename/delete, controls) |
-| `<body>`    | 594-615   | Static HTML skeleton (deck list area, study view, add-card form) |
-| `<script>`  | 617-1022  | All application logic                |
+| Section     | Lines       | Purpose                              |
+|-------------|-------------|--------------------------------------|
+| `<style>`   | 7-770       | All CSS (dark theme, deck grid, cards, forms, type selector, cloze, MC, edit form, controls) |
+| `<body>`    | 772-790     | Static HTML skeleton (deck list area, study view, add-card form shell) |
+| `<script>`  | 792-1506    | All application logic                |
 
 ### Key JS sections within `<script>`
 
-| Section        | Lines     | Purpose                                  |
-|----------------|-----------|------------------------------------------|
-| State & keys   | 618-624   | localStorage keys, global state vars     |
-| Persistence    | 626-665   | load/save for decks and cards, migration |
-| Deck ops       | 667-715   | createDeck, deleteDeck, renameDeck, saveRename |
-| Card ops       | 717-781   | addCard, deleteCard, editCard, saveCardEdit, getDeckCards |
-| Navigation     | 783-802   | selectDeck, goBack (view switching)      |
-| Rendering      | 804-953   | renderDeckList, renderStudy, confirmDeleteDeck, helpers |
-| Event binding  | 955-969   | Form toggle and submit handlers          |
-| Keyboard nav   | 971-993   | Arrow keys, space, escape shortcuts      |
-| Mobile swipe   | 995-1016  | Touch swipe for prev/next card           |
-| Init           | 1018-1021 | Bootstrap sequence                       |
+| Section        | Lines       | Purpose                                  |
+|----------------|-------------|------------------------------------------|
+| State & keys   | 793-799     | localStorage keys, global state vars (incl. addFormType) |
+| Persistence    | 801-862     | load/save for decks and cards, type migration |
+| Deck ops       | 864-914     | createDeck, deleteDeck, renameDeck, saveRename |
+| Card ops       | 916-1105    | addCard (all types), deleteCard (reverse sibling), editCard, saveCardEdit, rateCard, shuffleDeck, getDeckCards |
+| Navigation     | 1107-1131   | selectDeck, goBack (view switching)      |
+| Rendering      | 1133-1395   | renderDeckList, renderCloze, selectMcOption, renderStudy (all types), confirmDeleteDeck, helpers |
+| Add form       | 1397-1463   | renderAddForm, setAddFormType, toggle and submit handlers |
+| Keyboard nav   | 1465-1487   | Arrow keys, space, escape shortcuts      |
+| Mobile swipe   | 1489-1500   | Touch swipe for prev/next card           |
+| Init           | 1502-1505   | Bootstrap sequence                       |
 
 ## Color Palette
 
@@ -61,10 +61,21 @@ Cards and panels use `box-shadow` for depth (e.g. `0 4px 16px rgba(0,0,0,0.4)` o
 
 Two localStorage keys:
 
-- `flashcards` -- array of `{ id, front, back, deckId }`
+- `flashcards` -- array of card objects (see card types below)
 - `flashcards_decks` -- array of `{ id, name }`
 
 IDs are generated via `crypto.randomUUID()`.
+
+### Card Types
+
+| Type | Fields | Notes |
+|------|--------|-------|
+| `basic` | `{ id, type:'basic', front, back, deckId }` | Standard question/answer |
+| `reverse` | `{ id, type:'reverse', front, back, deckId, reverseId }` | Two linked cards (A→B and B→A). `reverseId` links to sibling. Deleting one deletes both. |
+| `cloze` | `{ id, type:'cloze', text, deckId }` | Text uses `{{answer}}` syntax. Front shows blanks, back highlights answers. |
+| `mc` | `{ id, type:'mc', front, options:[4 strings], correctIndex, deckId }` | Multiple choice with 4 options and green/red feedback. |
+
+Existing cards without a `type` field are migrated to `'basic'` on load.
 
 ## How to Run
 
