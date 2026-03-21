@@ -36,7 +36,7 @@ flashcards-backend/
 
 | Section     | Lines        | Purpose                              |
 |-------------|--------------|--------------------------------------|
-| `<style>`   | 7–2391       | All CSS (dark theme, deck grid, cards, forms, type selector, cloze, MC, edit form, controls, SRS badges, stats, confetti) |
+| `<style>`   | 7–~2640      | All CSS (theme variables + 4 themes, deck grid, cards, forms, type selector, cloze, MC, edit form, controls, SRS badges, stats, confetti, theme picker) |
 | `<body>`    | ~2370–2392   | Static HTML skeleton (deck list area, study view, stats view, tag view, sidebar) |
 | `<script>`  | 2393–4409    | All application logic                |
 
@@ -57,19 +57,44 @@ flashcards-backend/
 | Mobile swipe      | 4200–4215     | Touch swipe for prev/next card                               |
 | Init              | 4394–4409     | Bootstrap sequence                                           |
 
-## Color Palette
+## Color System
 
-| Role           | Value     |
-|----------------|-----------|
-| Background     | `#161616` |
-| Surface        | `#222222` |
-| Recessed input | `#1a1a1a` |
-| Text           | `#e8e8e8` |
-| Subtle text    | `#a0a0a0` |
-| Borders        | `#333`    |
-| Hover          | `#2a2a2a` |
-| Focus border   | `#555`    |
-| Accent buttons | `#ffffff` with `box-shadow: 0 2px 8px rgba(0,0,0,0.3)` |
+All colors are CSS variables defined in `:root` (dark theme defaults) and overridden per theme via `[data-theme="..."]` on `<html>`. Never hardcode colors — always use variables.
+
+### CSS Variables
+
+| Variable          | Dark default | Role                              |
+|-------------------|--------------|-----------------------------------|
+| `--bg`            | `#161616`    | Page background                   |
+| `--surface`       | `#222`       | Cards, panels                     |
+| `--surface-alt`   | `#1a1a1a`    | Inputs, sidebar                   |
+| `--surface-2`     | `#1e1e1e`    | Modals, dialogs                   |
+| `--raised`        | `#2a2a2a`    | Buttons, hover states             |
+| `--divider`       | `#252525`    | Subtle dividers                   |
+| `--border`        | `#333`       | Main borders                      |
+| `--border-mid`    | `#444`       | Hover borders                     |
+| `--border-strong` | `#555`       | Focus borders                     |
+| `--text`          | `#e8e8e8`    | Primary text                      |
+| `--text-subtle`   | `#a0a0a0`    | Secondary text                    |
+| `--text-muted`    | `#888`       | Muted/disabled text               |
+| `--text-dim`      | `#666`       | Very dim text                     |
+| `--text-bright`   | `#fff`       | Highest contrast text             |
+| `--btn-accent-bg` | `#fff`       | Primary button background         |
+| `--btn-accent-text`| `#111`      | Primary button text               |
+| `--accent`        | `#818cf8`    | Accent color (focus rings, links) |
+| `--accent-dim`    | `rgba(...)` | Accent background tint            |
+| `--accent-border` | `rgba(...)` | Accent border                     |
+| `--accent-hover`  | `rgba(...)` | Accent hover                      |
+
+### Themes
+
+| Theme   | `data-theme` value | Accent    |
+|---------|--------------------|-----------|
+| Dark    | `` (none)          | `#818cf8` |
+| Light   | `"light"`          | `#6366f1` |
+| Blue    | `"blue"`           | `#388bfd` |
+
+Theme is saved to `localStorage` key `flashcards_theme`. Switching is done via `setTheme(theme)` in JS, which sets/removes `data-theme` on `document.documentElement`. The UI is 4 colored circle buttons at the bottom of the sidebar (`.theme-picker`).
 
 Cards and panels use `box-shadow` for depth (e.g. `0 4px 16px rgba(0,0,0,0.4)` on the main card). Max-width `900px` container prevents stretching on large screens.
 
@@ -83,6 +108,7 @@ localStorage keys:
 - `flashcards_streak` -- `{ current, longest, lastStudyDate }`
 - `flashcards_daily_log` -- `{ [dateStr]: { reviewed, easy, okay, hard } }`
 - `flashcards_settings` -- `{ animations, textSize, keyboardHints }`
+- `flashcards_theme` -- `'light' | 'blue'` (absent = dark default)
 
 IDs are generated via `crypto.randomUUID()`.
 
