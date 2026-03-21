@@ -5,7 +5,12 @@
       "Bash(git add:*)",
       "Bash(git commit -m \"$\\(cat <<''EOF''\nUpdate CLAUDE.md to document card editing, keyboard shortcuts, and swipe navigation\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
       "Bash(git commit:*)",
-      "Bash(start \"\" \"C:/Users/hugok/Downloads/Plugg sida/index.html\")"
+      "Bash(start \"\" \"C:/Users/hugok/Downloads/Plugg sida/index.html\")",
+      "Bash(start \"c:\\\\Users\\\\hugok\\\\OneDrive\\\\Plugg sida\\\\index.html\")",
+      "Bash(cmd /c start \"\" \"c:\\\\Users\\\\hugok\\\\OneDrive\\\\Plugg sida\\\\index.html\")",
+      "Bash(explorer:*)",
+      "Bash(powershell -Command:*)",
+      "Read(//c/Users/hugok/OneDome/Plugg sida/**)"
     ]
   }
 }
