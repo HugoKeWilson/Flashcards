@@ -148,6 +148,34 @@ Foreign keys cascade on delete (deleting a user removes their decks; deleting a 
 
 The backend uses a custom middleware (not the `cors` package) to allow requests from `file://` origins. When `index.html` is opened directly in a browser, Chrome sends `Origin: null` (the string). The middleware reflects the origin header back so preflight requests pass.
 
+## Deployment
+
+### GitHub Repository
+- Repo: `https://github.com/HugoKeWilson/Flashcards` (public)
+- Live frontend: `https://hugokeWilson.github.io/Flashcards/`
+- Hosted via **GitHub Pages** (deploys automatically from `main` branch on every push)
+- Only `index.html` (frontend) is served — the backend is not hosted online
+
+### Pushing changes
+After making changes, push via VS Code Source Control:
+1. Stage all files (click **+** next to Changes)
+2. Type a commit message
+3. Click **Commit**, then **Sync Changes**
+
+Or in the terminal:
+```sh
+git add .
+git commit -m "describe change"
+git push
+```
+GitHub Pages redeploys automatically within ~1 minute.
+
+### .gitignore
+The following are excluded from git:
+- `node_modules/`
+- `flashcards-backend/flashcards.db` (database — never commit this)
+- `_ul`
+
 ## How to Run
 
 1. **Start the backend** — double-click `start-server.bat`, or in a terminal:
